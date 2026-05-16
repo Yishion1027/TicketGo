@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}注册 - TicketGo{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="section-heading">
+        <h1>注册</h1>
+        <p>选择普通用户或主办方身份，填写对应信息后即可登录使用。</p>
+    </div>
+    <form method="post" action="{{ url_for('auth.do_register') }}" class="form-grid" id="registerForm">
+        <label class="full">
+            注册身份
+            <select name="role" id="roleSelect">
+                <option value="user">普通用户</option>
+                <option value="organizer">主办方</option>
+            </select>
+        </label>
+        <label>
+            昵称
+            <input name="username" required>
+        </label>
+        <label>
+            密码
+            <input name="password" type="password" required>
+        </label>
+
+        <div class="role-fields full" data-role-fields="user">
+            <div class="form-grid nested">
+                <label>
+                    邮箱
+                    <input name="email" type="email">
+                </label>
+                <label>
+                    手机
+                    <input name="phone">
+                </label>
+                <label>
+                    真实姓名
+                    <input name="real_name">
+                </label>
+                <label>
+                    身份证号
+                    <input name="id_card">
+                </label>
+            </div>
+        </div>
+
+        <div class="role-fields full" data-role-fields="organizer" hidden>
+            <div class="form-grid nested">
+                <label>
+                    公司名称
+                    <input name="company_name">
+                </label>
+                <label>
+                    联系人
+                    <input name="contact_person">
+                </label>
+                <label>
+                    联系电话
+                    <input name="contact_phone">
+                </label>
+                <label>
+                    营业执照号
+                    <input name="business_license">
+                </label>
+            </div>
+        </div>
+
+        <div class="form-actions full">
+            <a class="button" href="{{ url_for('auth.login') }}">已有账号</a>
+            <button class="primary" type="submit">注册</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+{% endblock %}

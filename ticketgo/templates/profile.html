@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}我的主页 - TicketGo{% endblock %}
+
+{% block content %}
+<section class="detail-layout profile-layout">
+    <div class="poster-panel">
+        <div class="poster-placeholder">
+            {% if current_identity.role == "user" %}
+                用户
+            {% else %}
+                主办
+            {% endif %}
+        </div>
+    </div>
+    <div class="detail-main">
+        <div class="eyebrow">
+            {% if current_identity.role == "user" %}普通用户{% else %}主办方{% endif %}
+        </div>
+        {% if current_identity.role == "user" %}
+            <h1>{{ account.username }}</h1>
+            <dl class="info-list">
+                <div><dt>UID</dt><dd>{{ account.uid_code }}</dd></div>
+                <div><dt>昵称</dt><dd>{{ account.username }}</dd></div>
+                <div>
+                    <dt>真实姓名</dt>
+                    <dd>
+                        <span class="private-value" data-private-value="{{ account.real_name or '-' }}" data-mask-length="3">***</span>
+                        <button class="icon-button privacy-toggle" type="button" aria-label="显示或隐藏真实姓名" title="显示或隐藏">◉</button>
+                    </dd>
+                </div>
+                <div>
+                    <dt>身份证号</dt>
+                    <dd>
+                        <span class="private-value" data-private-value="{{ account.id_card or '-' }}" data-mask-length="18">******************</span>
+                        <button class="icon-button privacy-toggle" type="button" aria-label="显示或隐藏身份证号" title="显示或隐藏">◉</button>
+                    </dd>
+                </div>
+                <div><dt>邮箱</dt><dd>{{ account.email }}</dd></div>
+                <div><dt>手机</dt><dd>{{ account.phone or "-" }}</dd></div>
+            </dl>
+            <div class="event-actions profile-actions">
+                <a class="button" href="{{ url_for('auth.edit_profile') }}">编辑资料</a>
+                <a class="button primary" href="{{ url_for('pages.orders_page') }}">我的订单</a>
+                <a class="button" href="{{ url_for('pages.index') }}">继续购票</a>
+            </div>
+        {% else %}
+            <h1>{{ account.company_name }}</h1>
+            <dl class="info-list">
+                <div><dt>昵称</dt><dd>{{ account.username }}</dd></div>
+                <div><dt>联系人</dt><dd>{{ account.contact_person or "-" }}</dd></div>
+                <div><dt>电话</dt><dd>{{ account.contact_phone or "-" }}</dd></div>
+                <div><dt>执照</dt><dd>{{ account.business_license or "-" }}</dd></div>
+            </dl>
+            <div class="event-actions profile-actions">
+                <a class="button" href="{{ url_for('auth.edit_profile') }}">编辑资料</a>
+                <a class="button primary" href="{{ url_for('admin.events') }}">主办方后台</a>
+            </div>
+{% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+{% endblock %}

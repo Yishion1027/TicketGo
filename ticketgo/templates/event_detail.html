@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.event_name }} - TicketGo{% endblock %}
+
+{% block content %}
+<section class="detail-layout">
+    <div class="poster-panel">
+        <div class="poster-placeholder">{{ event.event_name[:2] }}</div>
+    </div>
+    <div class="detail-main">
+        <div class="eyebrow">{{ event.event_type }} · {{ event.venue.venue_name }}</div>
+        <h1>{{ event.event_name }}</h1>
+        <p class="muted">{{ event.description }}</p>
+        <dl class="info-list">
+            <div><dt>场馆</dt><dd>{{ event.venue.city }} · {{ event.venue.address }}</dd></div>
+            <div><dt>主办方</dt><dd>{{ event.organizer.company_name }}</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="section">
+    <h2>选择场次</h2>
+    <div class="session-list">
+        {% for session in event.sessions %}
+            <a class="session-row" href="{{ url_for('pages.seats_page', session_id=session.session_id) }}">
+                <span>{{ session.session_time }}</span>
+                <span>{{ session.status }}</span>
+                <span>余票 {{ session.available_seats }} / {{ session.total_seats }}</span>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

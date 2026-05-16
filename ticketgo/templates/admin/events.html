@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}演出管理 - TicketGo{% endblock %}
+
+{% block content %}
+<section class="toolbar">
+    <div>
+        <h1>演出管理</h1>
+        <p>管理演出与场次，新建演出时会自动生成座位。</p>
+    </div>
+    <div class="filters">
+        <a class="button primary" href="{{ url_for('admin.new_event') }}">创建演出</a>
+        <a class="button" href="{{ url_for('admin.orders') }}">订单管理</a>
+        <a class="button" href="{{ url_for('admin.stats') }}">数据统计</a>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+            <button type="submit">退出</button>
+        </form>
+    </div>
+</section>
+
+<section class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>演出</th>
+                <th>类型</th>
+                <th>场馆</th>
+                <th>状态</th>
+                <th>场次数</th>
+                <th>总座位</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for event in events %}
+                <tr>
+                    <td>{{ event.event_name }}</td>
+                    <td>{{ event.event_type }}</td>
+                    <td>{{ event.venue.venue_name }}</td>
+                    <td>
+                        <span class="status {{ event.status }}">
+                            {{ event_status_labels.get(event.status, event.status) }}
+                        </span>
+                    </td>
+                    <td>{{ event.sessions|length }}</td>
+                    <td>{{ event.sessions|sum(attribute='total_seats') }}</td>
+                    <td>
+                        {% if event.status == "draft" %}
+                            <a class="button small" href="{{ url_for('admin.edit_event', event_id=event.event_id) }}">编辑</a>
+                        {% else %}
+                            <button class="small" type="button" disabled title="Published 演出不可编辑">编辑</button>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

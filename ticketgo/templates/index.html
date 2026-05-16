@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}演出浏览 - TicketGo{% endblock %}
+
+{% block content %}
+<section class="toolbar">
+    <div>
+        <h1>演出浏览</h1>
+        <p>选择一场演出，进入详情页后挑选场次和座位。</p>
+    </div>
+    <div class="filters">
+        <select id="eventType">
+            <option value="">全部类型</option>
+            <option value="concert">演唱会</option>
+            <option value="drama">话剧</option>
+            <option value="music">音乐会</option>
+            <option value="sports">体育赛事</option>
+            <option value="other">其他</option>
+        </select>
+        <input id="keyword" type="search" placeholder="搜索演出名称">
+        <button id="searchBtn" type="button">搜索</button>
+    </div>
+</section>
+
+<section id="eventList" class="grid-list"></section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/events.js') }}"></script>
+{% endblock %}

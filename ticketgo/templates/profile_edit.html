@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}编辑资料 - TicketGo{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="section-heading">
+        <h1>编辑资料</h1>
+        <p>UID 是系统生成的固定标识，不能修改。</p>
+    </div>
+    <form method="post" action="{{ url_for('auth.update_profile') }}" class="form-grid">
+        {% if current_identity.role == "user" %}
+            <label>
+                UID
+                <input value="{{ account.uid_code }}" disabled>
+            </label>
+            <label>
+                昵称
+                <input name="username" value="{{ account.username }}" required>
+            </label>
+            <label>
+                邮箱
+                <input name="email" type="email" value="{{ account.email }}" required>
+            </label>
+            <label>
+                手机
+                <input name="phone" value="{{ account.phone or '' }}">
+            </label>
+            <label>
+                真实姓名
+                <input name="real_name" value="{{ account.real_name or '' }}">
+            </label>
+            <label>
+                身份证号
+                <input name="id_card" value="{{ account.id_card or '' }}">
+            </label>
+        {% else %}
+            <label>
+                昵称
+                <input name="username" value="{{ account.username }}" required>
+            </label>
+            <label>
+                公司名称
+                <input name="company_name" value="{{ account.company_name }}" required>
+            </label>
+            <label>
+                联系人
+                <input name="contact_person" value="{{ account.contact_person or '' }}">
+            </label>
+            <label>
+                联系电话
+                <input name="contact_phone" value="{{ account.contact_phone or '' }}">
+            </label>
+            <label class="full">
+                营业执照号
+                <input name="business_license" value="{{ account.business_license or '' }}">
+            </label>
+        {% endif %}
+        <div class="form-actions full">
+            <a class="button" href="{{ url_for('auth.profile') }}">返回</a>
+            <button class="primary" type="submit">保存</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

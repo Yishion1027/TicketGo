@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}主办方登录 - TicketGo{% endblock %}
+
+{% block content %}
+<section class="auth-panel">
+    <h1>主办方登录</h1>
+    <form method="post" action="{{ url_for('auth.do_login') }}" class="form-stack">
+        <label>
+            账号
+            <input name="username" value="rockstar_admin" required>
+        </label>
+        <label>
+            密码
+            <input name="password" type="password" value="admin123" required>
+        </label>
+        <button class="primary" type="submit">登录</button>
+    </form>
+</section>
+{% endblock %}

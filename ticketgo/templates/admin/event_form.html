@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}{% if mode == "edit" %}编辑演出{% else %}创建演出{% endif %} - TicketGo{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="section-heading">
+        <h1>{% if mode == "edit" %}编辑 Draft 演出{% else %}创建演出{% endif %}</h1>
+        <p>
+            {% if mode == "edit" %}
+                Draft 演出可以保存修改或发布开售；Published 演出不可再编辑。
+            {% else %}
+                填写基础信息和首个场次，系统会按场馆模板批量生成座位。
+            {% endif %}
+        </p>
+    </div>
+    <form method="post" action="{{ form_action }}" class="form-grid">
+        <label>
+            演出名称
+            <input name="event_name" value="{{ event.event_name if event else '' }}" required>
+        </label>
+        <label>
+            类型
+            <select name="event_type" required>
+                {% for value, label in event_types.items() %}
+                    <option value="{{ value }}" {% if event and event.event_type == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            主办方
+            <select name="organizer_id" {% if mode == "edit" %}disabled{% else %}required{% endif %}>
+                {% for organizer in organizers %}
+                    <option value="{{ organizer.organizer_id }}" {% if event and event.organizer_id == organizer.organizer_id %}selected{% endif %}>{{ organizer.company_name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            场馆
+            <select name="venue_id" {% if mode == "edit" %}disabled{% else %}required{% endif %}>
+                {% for venue in venues %}
+                    <option value="{{ venue.venue_id }}" {% if event and event.venue_id == venue.venue_id %}selected{% endif %}>{{ venue.venue_name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            场次时间
+            <input
+                name="session_time"
+                type="datetime-local"
+                value="{% if mode == 'edit' %}{{ format_datetime_local(primary_session.session_time) }}{% endif %}"
+                required
+            >
+        </label>
+        {% if mode == "create" %}
+            <label>
+                状态
+                <select name="status">
+                    <option value="published">Published</option>
+                    <option value="draft">Draft</option>
+                </select>
+            </label>
+        {% else %}
+            <label>
+                当前状态
+                <input value="Draft" disabled>
+            </label>
+        {% endif %}
+        <label class="full">
+            海报地址
+            <input name="poster_url" value="{{ event.poster_url if event else '' }}" placeholder="/static/images/default-event.jpg">
+        </label>
+        <label class="full">
+            简介
+            <textarea name="description" rows="5">{{ event.description if event else '' }}</textarea>
+        </label>
+        <div class="form-actions full">
+            <a class="button" href="{{ url_for('admin.events') }}">返回</a>
+            {% if mode == "edit" %}
+                <button type="submit" name="action" value="save">保存 Draft</button>
+                <button class="primary" type="submit" name="action" value="publish">发布为 Published</button>
+            {% else %}
+                <button class="primary" type="submit">创建并生成座位</button>
+            {% endif %}
+        </div>
+    </form>
+</section>
+{% endblock %}

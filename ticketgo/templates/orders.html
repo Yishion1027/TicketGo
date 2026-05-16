@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}我的订单 - TicketGo{% endblock %}
+
+{% block content %}
+<section class="toolbar">
+    <div>
+        <h1>我的订单</h1>
+        <p>{{ current_identity.display_name }} 的订单，只显示当前登录账号购买的记录。</p>
+    </div>
+    <div class="filters">
+        <button id="loadOrders" type="button">刷新</button>
+    </div>
+</section>
+
+<section id="orderList" class="order-list"></section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/orders.js') }}"></script>
+{% endblock %}

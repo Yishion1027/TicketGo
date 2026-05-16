@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}TicketGo{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('pages.index') }}">TicketGo</a>
+        <nav class="nav">
+            <a href="{{ url_for('pages.index') }}">演出</a>
+            {% if current_identity %}
+                <a href="{{ url_for('auth.profile') }}">我的主页</a>
+                {% if current_identity.role == "user" %}
+                    <a href="{{ url_for('pages.orders_page') }}">我的订单</a>
+                {% elif current_identity.role == "organizer" %}
+                    <a href="{{ url_for('admin.events') }}">主办方后台</a>
+                {% endif %}
+                <form method="post" action="{{ url_for('auth.logout') }}" class="nav-form">
+                    <button type="submit">退出</button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}">登录</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="page">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-list">
+                    {% for message in messages %}
+                        <div class="flash">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

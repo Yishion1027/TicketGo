@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}选座购票 - TicketGo{% endblock %}
+
+{% block content %}
+<section class="seat-page" data-session-id="{{ seat_data.session.session_id }}">
+    <div class="seat-main">
+        <div class="section-heading">
+            <h1>选座购票</h1>
+            <p>场次时间：{{ seat_data.session.session_time }}</p>
+        </div>
+        <div class="stage">舞台 / 赛场</div>
+        <div id="seatMap" class="seat-map"></div>
+    </div>
+
+    <aside class="checkout-panel">
+        <div>
+            <strong>{{ current_identity.display_name }}</strong>
+            <p class="muted">当前观影人</p>
+        </div>
+        <div class="legend">
+            <span><i class="legend-seat available"></i>可选</span>
+            <span><i class="legend-seat selected"></i>已选</span>
+            <span><i class="legend-seat locked"></i>锁定</span>
+            <span><i class="legend-seat sold"></i>已售</span>
+        </div>
+        <h2>已选座位</h2>
+        <div id="selectedSeats" class="selected-list empty">尚未选择座位</div>
+        <div class="total-line">
+            <span>合计</span>
+            <strong id="totalAmount">¥0.00</strong>
+        </div>
+        <button id="submitOrder" class="primary wide" type="button">提交订单</button>
+    </aside>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/seats.js') }}"></script>
+{% endblock %}
